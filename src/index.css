@@ -1,1 +1,36 @@
 @import "tailwindcss";
+
+@theme {
+  --color-esport-bg: #0b0f19;
+  --color-esport-surface: #1a2234;
+  --color-esport-primary: #00e5ff;
+  --color-esport-accent: #facc15;
+  --color-esport-error: #ff2a55;
+  --color-esport-text: #f8fafc;
+  --color-esport-muted: #64748b;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-esport-bg);
+    color: var(--color-esport-text);
+    font-family:
+      system-ui,
+      -apple-system,
+      sans-serif;
+  }
+}
+
+@layer utilities {
+  .input-group {
+    @apply flex flex-col gap-1;
+  }
+
+  .input-label {
+    @apply text-sm font-semibold text-esport-text;
+  }
+
+  .input-field {
+    @apply py-3 px-5 rounded-lg bg-esport-bg border border-esport-muted/30 focus:outline-none focus:border-esport-primary focus:shadow-[0_0_10px_rgba(0,229,255,0.3)] transition-all;
+  }
+}
